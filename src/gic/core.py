@@ -53,6 +53,7 @@ class Params(Generic[H, E]):
     Encode: Encode[E]
     Decode: Decode[E]
     RO: Callable[[bytes], int]  # H(iCer) -> e in D_λ ⊆ Z_{≥1}
+    ParsePublic: Optional[Callable[[object], Optional[E]]] = None
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,47 @@ def iCertGen(
     k_U = sample_H()
     K_U = params.keygen(k_U)
 
+    if params.ParsePublic is None:
+        # Preserve the honest-only path for instantiations without a parser.
+        issued = _issue_validated(params, K_U, identity, sk_C, sample_H)
+    else:
+        issued = iCertGen_CA(params, K_U, identity, sk_C, sample_H)
+        if issued is None:
+            raise ValueError("honest user input was rejected")
+    iCer, view_CA = issued
+    return (iCer, view_CA), (iCer, ViewU(k_U=k_U, r=view_CA.r))
+
+
+def iCertGen_CA(
+    params: Params[H, E],
+    K_U: object,
+    identity: bytes,
+    sk_C: H,
+    sample_H: Callable[[], H],
+) -> Optional[Tuple[bytes, ViewCA[H]]]:
+    """Validate a typed or encoded user contribution before CA issuance.
+
+    None represents rejection. No randomness, certificate generation, or hash
+    call occurs on rejection. This stateless prototype leaves recording issued
+    certificates to its caller, after a successful return.
+    """
+    if params.ParsePublic is None:
+        raise ValueError("CA input validation is not configured")
+    if not isinstance(identity, bytes):
+        return None
+    parsed = params.ParsePublic(K_U)
+    if parsed is None:
+        return None
+    return _issue_validated(params, parsed, identity, sk_C, sample_H)
+
+
+def _issue_validated(
+    params: Params[H, E],
+    K_U: E,
+    identity: bytes,
+    sk_C: H,
+    sample_H: Callable[[], H],
+) -> Tuple[bytes, ViewCA[H]]:
     k_C = sample_H()
     K_C = params.keygen(k_C)
 
@@ -109,7 +151,7 @@ def iCertGen(
     e = params.RO(iCer)
     r = params.H_ops.add(z_action_H(params.H_ops, e, k_C), sk_C)
 
-    return (iCer, ViewCA(k_C=k_C, r=r)), (iCer, ViewU(k_U=k_U, r=r))
+    return iCer, ViewCA(k_C=k_C, r=r)
 
 
 def SKGen(params: Params[H, E], view_U: ViewU[H], iCer: bytes) -> H:

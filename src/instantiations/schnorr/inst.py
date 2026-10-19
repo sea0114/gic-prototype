@@ -12,7 +12,7 @@ from gic.ro import ro_default
 # Pure-Python P-256 ops via `ecdsa`
 try:
     from ecdsa.curves import NIST256p
-    from ecdsa.ellipticcurve import INFINITY, Point
+    from ecdsa.ellipticcurve import INFINITY, Point, PointJacobi
     from ecdsa.numbertheory import square_root_mod_prime
 except Exception as e:  # pragma: no cover
     raise ImportError(
@@ -100,7 +100,7 @@ class P256Ops:
 
 
 # ----------------------------
-# SEC1 compressed encoding for P-256 points (33 bytes)
+# SEC1 compressed encoding: 33-byte finite points or 0x00 for infinity.
 # ----------------------------
 
 def _int_to_fixed_bytes(x: int, length: int) -> bytes:
@@ -112,8 +112,10 @@ def _int_from_fixed_bytes(b: bytes) -> int:
 
 
 def _point_to_bytes_compressed(P) -> bytes:
+    if not _is_valid_point(P):
+        raise ValueError("not a P-256 group element")
     if P == INFINITY:
-        raise ValueError("cannot encode point at infinity")
+        return b"\x00"
     x = P.x()
     y = P.y()
     prefix = 0x03 if (y & 1) else 0x02
@@ -121,6 +123,10 @@ def _point_to_bytes_compressed(P) -> bytes:
 
 
 def _point_from_bytes_compressed(buf: bytes) -> Optional[Point]:
+    if not isinstance(buf, bytes):
+        return None
+    if buf == b"\x00":
+        return INFINITY
     if len(buf) != 33:
         return None
     prefix = buf[0]
@@ -147,9 +153,33 @@ def _point_from_bytes_compressed(buf: bytes) -> Optional[Point]:
     except Exception:
         return None
 
-    if P == INFINITY:
+    if _point_to_bytes_compressed(P) != buf:
         return None
     return P
+
+
+def _is_valid_point(P) -> bool:
+    if not isinstance(P, (Point, PointJacobi)):
+        return False
+    if P == INFINITY:
+        return True
+    try:
+        x, y = P.x(), P.y()
+        # P-256 has cofactor one, so curve membership implies subgroup membership.
+        return (P.curve() == P256Ops.curve and 0 <= x < P256Ops.p
+                and 0 <= y < P256Ops.p and P256Ops.curve.contains_point(x, y))
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
+def _parse_public_p256(value):
+    if isinstance(value, bytes):
+        return _point_from_bytes_compressed(value)
+    if not _is_valid_point(value):
+        return None
+    if value == INFINITY:
+        return INFINITY
+    return Point(P256Ops.curve, value.x(), value.y(), P256Ops.q)
 
 
 # ----------------------------
@@ -160,16 +190,17 @@ def make_encode_decode_p256() -> tuple[
     Callable[[Point, bytes], bytes],
     Callable[[bytes], Optional[Tuple[Point, bytes]]],
 ]:
-    RU_LEN = 33
-
     def encode(RU: Point, identity: bytes) -> bytes:
+        if not isinstance(identity, bytes):
+            raise TypeError("identity must be bytes")
         return b"R=" + _point_to_bytes_compressed(RU) + b"|id=" + identity
 
     def decode(iCer: bytes) -> Optional[Tuple[Point, bytes]]:
         try:
-            if not iCer.startswith(b"R="):
+            if not isinstance(iCer, bytes) or not iCer.startswith(b"R="):
                 return None
             rest = iCer[2:]
+            RU_LEN = 1 if rest[:1] == b"\x00" else 33
             if len(rest) < RU_LEN + 4:
                 return None
             RU_bytes = rest[:RU_LEN]
@@ -197,8 +228,6 @@ def make_keygen_p256() -> Callable[[int], Point]:
 
     def keygen(s: int) -> Point:
         s = int(s) % q
-        if s == 0:
-            raise ValueError("Secret key must be nonzero in Z_q")
         return s * G
 
     return keygen
@@ -206,7 +235,7 @@ def make_keygen_p256() -> Callable[[int], Point]:
 
 def make_sampler_zq(q: int) -> Callable[[], int]:
     def sample() -> int:
-        return secrets.randbelow(q - 1) + 1
+        return secrets.randbelow(q)
     return sample
 
 
@@ -224,6 +253,7 @@ def make_schnorr_params(lam: int = 128) -> tuple[Params[int, Point], Callable[[]
         Encode=encode,
         Decode=decode,
         RO=lambda cer: ro_default(cer, lam=lam),
+        ParsePublic=_parse_public_p256,
     )
     sample_H = make_sampler_zq(q)
     return params, sample_H

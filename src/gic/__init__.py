@@ -4,7 +4,7 @@ Keep exports minimal and aligned with paper-based interfaces.
 """
 
 from .interfaces import KeyGen, HGroupOps, EGroupOps, Encode, Decode
-from .core import Params, ViewU, ViewCA, Setup, iCertGen, SKGen, PKRecon
+from .core import Params, ViewU, ViewCA, Setup, iCertGen, iCertGen_CA, SKGen, PKRecon
 
 __all__ = [
     "KeyGen",
@@ -17,6 +17,7 @@ __all__ = [
     "ViewCA",
     "Setup",
     "iCertGen",
+    "iCertGen_CA",
     "SKGen",
     "PKRecon",
 ]

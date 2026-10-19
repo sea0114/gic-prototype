@@ -14,6 +14,7 @@ from gic.ro import ro_default
 try:
     from py_ecc.optimized_bls12_381 import (
         G1,
+        FQ,
         Z1,
         add,
         neg,
@@ -41,35 +42,28 @@ except Exception as e:  # pragma: no cover
 
 def _to_jacobian(P):
     """Convert affine (x,y) to Jacobian (x,y,1). Keep Jacobian as-is."""
-    if P is None:
-        return None
-    if is_inf(P):
-        return Z1
-    # Jacobian already
     if isinstance(P, tuple) and len(P) == 3:
         return P
-    # Affine -> Jacobian
     if isinstance(P, tuple) and len(P) == 2:
         x, y = P
-        try:
-            one = x.one()  # field element 1
-        except Exception:
-            # Fallback if x is plain int-like (shouldn't happen in py_ecc)
-            one = 1
-        return (x, y, one)
-    return P
+        return (x, y, FQ.one())
+    raise ValueError("expected an affine or projective G1 point")
 
 
 def _canon_g1(P):
     """Canonicalize for stable equality: affine for non-infinity, Z1 for infinity."""
-    if P is None:
-        return None
-    try:
-        if is_inf(P):
-            return Z1
-        return normalize(_to_jacobian(P))  # affine (x, y)
-    except Exception:
-        return P
+    PJ = _to_jacobian(P)
+    return Z1 if is_inf(PJ) else normalize(PJ)
+
+
+def _is_valid_g1(P) -> bool:
+    if not isinstance(P, tuple) or len(P) not in (2, 3):
+        return False
+    if not all(isinstance(coordinate, FQ) for coordinate in P):
+        return False
+    PJ = _to_jacobian(P)
+    # On-curve membership alone also admits points outside the prime-order G1.
+    return is_on_curve(PJ, b) and is_inf(multiply(PJ, curve_order))
 
 
 # ----------------------------
@@ -149,6 +143,8 @@ def _int_from_fixed_bytes(bts: bytes) -> int:
 
 
 def _g1_to_bytes_compressed(P) -> bytes:
+    if not _is_valid_g1(P):
+        raise ValueError("not a prime-order BLS12-381 G1 element")
     # compress_G1 expects a Jacobian point in optimized form
     PJ = _to_jacobian(P)
     c = compress_G1(PJ)
@@ -156,21 +152,25 @@ def _g1_to_bytes_compressed(P) -> bytes:
 
 
 def _g1_from_bytes_compressed(buf: bytes):
-    if len(buf) != _RU_LEN:
+    if not isinstance(buf, bytes) or len(buf) != _RU_LEN:
         return None
     c = _int_from_fixed_bytes(buf)
     try:
         P = decompress_G1(c)  # typically returns Jacobian point
     except Exception:
         return None
-    # Validate on-curve using Jacobian form
-    try:
-        if not is_on_curve(P, b):
-            return None
-    except Exception:
+    if not _is_valid_g1(P):
+        return None
+    if int(compress_G1(P)) != c:
         return None
     # Return canonical affine (stable equality) while ops will convert back when needed
     return _canon_g1(P)
+
+
+def _parse_public_g1(value):
+    if isinstance(value, bytes):
+        return _g1_from_bytes_compressed(value)
+    return _canon_g1(value) if _is_valid_g1(value) else None
 
 
 def make_encode_decode_bls_g1() -> tuple[
@@ -178,11 +178,13 @@ def make_encode_decode_bls_g1() -> tuple[
     Callable[[bytes], Optional[Tuple[object, bytes]]],
 ]:
     def encode(RU, identity: bytes) -> bytes:
+        if not isinstance(identity, bytes):
+            raise TypeError("identity must be bytes")
         return b"R=" + _g1_to_bytes_compressed(RU) + b"|id=" + identity
 
     def decode(iCer: bytes) -> Optional[Tuple[object, bytes]]:
         try:
-            if not iCer.startswith(b"R="):
+            if not isinstance(iCer, bytes) or not iCer.startswith(b"R="):
                 return None
             rest = iCer[2:]
             if len(rest) < _RU_LEN + 4:  # RU + b"|id="
@@ -210,19 +212,17 @@ def make_encode_decode_bls_g1() -> tuple[
 def make_keygen_bls_g1(q: int) -> Callable[[int], object]:
     def keygen(s: int):
         s = int(s) % q
-        if s == 0:
-            raise ValueError("Secret key must be nonzero in Z_q")
         return _canon_g1(multiply(G1, s))  # multiply returns Jacobian; canon -> affine
     return keygen
 
 
 # ----------------------------
-# Sampler for secret keys in Z_q^*
+# Sampler for secret keys in the full additive group Z_q.
 # ----------------------------
 
 def make_sampler_zq(q: int) -> Callable[[], int]:
     def sample() -> int:
-        return secrets.randbelow(q - 1) + 1
+        return secrets.randbelow(q)
     return sample
 
 
@@ -252,6 +252,7 @@ def make_bls_params(lam: int = 128) -> tuple[Params[int, object], Callable[[], i
         Encode=encode,
         Decode=decode,
         RO=lambda cer: ro_default(cer, lam=lam),
+        ParsePublic=_parse_public_g1,
     )
     sample_H = make_sampler_zq(q)
     return params, sample_H
