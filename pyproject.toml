@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "gic-prototype"
 version = "0.0.0"
-description = "Generic Implicit Certificate prototype scaffold"
+description = "Reproducible P-256 and BLS12-381 G1 implicit-certificate experiments"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -22,14 +22,9 @@ dl = [
   "ecdsa>=0.18.0",
 ]
 
-# BLS-type instantiation on BLS12-381 G1 (no pairing needed for Fig. 1)
+# BLS-type instantiation on BLS12-381 G1 (group operations only)
 bls = [
   "py-ecc>=6.0.0",
-]
-
-# RSA-type (GQ) instantiation (key generation / big integers)
-rsa = [
-  "pycryptodome>=3.18.0",
 ]
 
 # Benchmark/reporting helpers (optional, but convenient)
@@ -43,7 +38,6 @@ bench = [
 all = [
   "ecdsa>=0.18.0",
   "py-ecc>=6.0.0",
-  "pycryptodome>=3.18.0",
   "numpy>=1.24.0",
   "pandas>=2.0.0",
   "matplotlib>=3.7.0",
@@ -54,3 +48,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
