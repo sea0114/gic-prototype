@@ -1,0 +1,26 @@
+{
+    "captured_at":  "2026-10-19T11:20:17.5481106+08:00",
+    "cpu":  {
+                "Name":  "AMD Ryzen 7 3700X 8-Core Processor             ",
+                "NumberOfCores":  8,
+                "NumberOfLogicalProcessors":  16,
+                "MaxClockSpeed":  3600
+            },
+    "system":  {
+                   "TotalPhysicalMemory":  68642062336,
+                   "SystemType":  "x64-based PC",
+                   "InstalledMemoryBytes":  68719476736
+               },
+    "os":  {
+               "Caption":  "Microsoft Windows 11 專業版",
+               "Version":  "10.0.26300",
+               "BuildNumber":  "26300",
+               "OSArchitecture":  "64-bit"
+           },
+    "windows_release":  {
+                            "DisplayVersion":  "26H2",
+                            "CurrentBuildNumber":  "26300",
+                            "UBR":  9711
+                        },
+    "timezone_id":  "Taipei Standard Time"
+}

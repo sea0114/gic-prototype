@@ -1,0 +1,3 @@
+run_id,source_commit,scheme,curve,lambda,n,icert_len_bytes,pk_len_bytes,sk_len_bytes,reconstruction_len_bytes,identity_len_bytes,framing_len_bytes
+r3_20261019_01,f125223e7feb66263c6c95d3100a2af7dbd84f17,schnorr,P-256,128,200,44,33,32,33,5,6
+r3_20261019_01,f125223e7feb66263c6c95d3100a2af7dbd84f17,bls,BLS12-381 G1,128,200,59,48,32,48,5,6

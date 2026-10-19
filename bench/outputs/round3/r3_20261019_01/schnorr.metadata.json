@@ -1,0 +1,91 @@
+{
+  "tested_source_commit": "f125223e7feb66263c6c95d3100a2af7dbd84f17",
+  "source_sha256": {
+    "src/gic/__init__.py": "6456ad72d580614aa5e1a5e7c91189d9823576406eb0891b1d35e0b9144275c2",
+    "src/gic/codec.py": "9bfb76bcc97d2dce1ec341d5d7b23bc41936966b05cc3ad740a5b4b2cce1d9d5",
+    "src/gic/core.py": "77c732e08590c74ae3eefb237d5d1435aac357cb8ade69fd7a830883dcb79994",
+    "src/gic/gic.py": "6db8c55af335596eb0e8bb5542f2094d198aaf7199b26c2d7621fef656fc245a",
+    "src/gic/interfaces.py": "1801f751ff99364418f123f799c322bceab882b4ae8035101b64f37d438c534b",
+    "src/gic/ro.py": "da18d20726065c77fb419d66d88d8a509b7d1d38097638fe431f0e76080e85a4",
+    "src/instantiations/bls/__init__.py": "3e829c1a7285677243f9940c1f082d7a30043d555c2dc10b6b29868b324bcf4f",
+    "src/instantiations/bls/inst.py": "ff40d6a25000695903922aa7ec19befc715d267a8b27e92f2db6be1b0982f427",
+    "src/instantiations/gq/__init__.py": "7d3d8f5363e26869b271c4ffde4fa188363573d4c564b54cc6aa3f2ad30bec8e",
+    "src/instantiations/gq/gq.py": "4c4e9c79d722956ea5989c35f6866c15afb2080a4f5a5c1c751a7b0140bc2e4f",
+    "src/instantiations/gq/inst.py": "1f060a4411aeb4635d6366dcbff098d3b6ec7414584b21fbcdfa4371f8ee979d",
+    "src/instantiations/schnorr/__init__.py": "4fb6498e35491b1ed61fad22111f7b496342736c00574d67c171ee736f055342",
+    "src/instantiations/schnorr/inst.py": "13aecb06a6934ee6a1a7ae2a88bb017238117d4838673a63057c6c6db5e01dd9",
+    "bench/run_bench.py": "86c64a1a5c8b4fdb05d11e5c7e918903c68b843dbfb53205f2b78499619f80f3",
+    "bench/aggregate.py": "3ae5c50b5ac4ede42381fda127018d95a96f49024eca9f2c983f02497d0cbb85",
+    "bench/plot_figs.py": "eb87bd8f0b87385b2a19943ea61d77e5587a00b55ef6da36ab31fd9d2ba79836"
+  },
+  "imported_sources": {
+    "gic.core": "src/gic/core.py",
+    "instantiations.schnorr.inst": "src/instantiations/schnorr/inst.py",
+    "instantiations.bls.inst": "src/instantiations/bls/inst.py"
+  },
+  "run_id": "r3_20261019_01",
+  "scheme": "schnorr",
+  "curve": "P-256",
+  "lambda": 128,
+  "warmup_trials": 20,
+  "formal_trials": 200,
+  "timezone": "Asia/Taipei (UTC+08:00)",
+  "started_at": "2026-10-19T11:20:26.658391+08:00",
+  "working_directory_relative_to_checkout": ".",
+  "command": [
+    "python",
+    "bench/run_bench.py",
+    "--scheme",
+    "schnorr",
+    "--run-id",
+    "r3_20261019_01",
+    "--out",
+    "bench/outputs/round3/r3_20261019_01/schnorr.csv",
+    "--lam",
+    "128",
+    "--warmup",
+    "20",
+    "--reps",
+    "200",
+    "--id",
+    "alice"
+  ],
+  "identity": {
+    "text": "alice",
+    "encoding": "UTF-8",
+    "hex": "616c696365",
+    "bytes": 5
+  },
+  "operation_order": [
+    "Setup",
+    "iCertGen",
+    "SKGen",
+    "PKRecon"
+  ],
+  "timer": "time.perf_counter_ns",
+  "timer_clock": {
+    "implementation": "QueryPerformanceCounter()",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-07
+  },
+  "randomness": "secrets.randbelow(q), uniform over the full Z_q",
+  "group_initialization": "Factory/import initialization occurs once, before warm-up and outside Setup timing",
+  "setup_timing": "Per-trial CA secret sampling and public-key generation",
+  "issuance_timing": "Complete honest user/CA issuance, including CA request validation",
+  "pkrecon_timing": "Complete PKRecon, including certificate decoding and required group/subgroup checks",
+  "excluded_from_timing": [
+    "CSV I/O",
+    "serialization-size measurements",
+    "formal-trial KeyGen(SKGen(...)) equality check",
+    "statistics"
+  ],
+  "size_encoding": {
+    "certificate": "b'R=' + compressed reconstruction point + b'|id=' + identity",
+    "public_key": "compressed point (P-256 SEC1, BLS12-381 G1 compressed)",
+    "secret_key": "fixed-width big-endian scalar, ceil(bit_length(q)/8) bytes"
+  },
+  "raw_csv": "bench/outputs/round3/r3_20261019_01/schnorr.csv",
+  "status": "complete",
+  "finished_at": "2026-10-19T11:20:28.387192+08:00"
+}

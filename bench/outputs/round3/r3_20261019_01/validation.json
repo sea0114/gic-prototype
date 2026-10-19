@@ -1,0 +1,139 @@
+﻿{
+    "status":  "pass",
+    "run_id":  "r3_20261019_01",
+    "tested_source_commit":  "f125223e7feb66263c6c95d3100a2af7dbd84f17",
+    "method":  "Independent csv + exact rational mean/variance and math.sqrt; no aggregation code imported; sample variance uses n-1.",
+    "checks_passed":  135,
+    "checks_total":  135,
+    "failed_checks":  [
+
+                      ],
+    "current_source_files_hash_checked":  29,
+    "source_hash_mismatches":  [
+
+                               ],
+    "metadata_private_path_hits":  [
+
+                                   ],
+    "maximum_summary_discrepancy_ns":  0.0,
+    "raw_total_rows":  1760,
+    "formal_total_rows":  1600,
+    "warmup_total_rows":  160,
+    "results":  [
+                    {
+                        "scheme":  "schnorr",
+                        "operation":  "Setup",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  527209.5,
+                        "sample_sd_ns":  29804.224848907263,
+                        "mean_ms":  0.5272095,
+                        "sample_sd_ms":  0.02980422484890726,
+                        "table_ms_3dp":  "0.527 +/- 0.030"
+                    },
+                    {
+                        "scheme":  "schnorr",
+                        "operation":  "iCertGen",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  1301585.5,
+                        "sample_sd_ns":  51448.06758314836,
+                        "mean_ms":  1.3015855,
+                        "sample_sd_ms":  0.05144806758314836,
+                        "table_ms_3dp":  "1.302 +/- 0.051"
+                    },
+                    {
+                        "scheme":  "schnorr",
+                        "operation":  "SKGen",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  54356.5,
+                        "sample_sd_ns":  4225.711887336129,
+                        "mean_ms":  0.0543565,
+                        "sample_sd_ms":  0.004225711887336129,
+                        "table_ms_3dp":  "0.054 +/- 0.004"
+                    },
+                    {
+                        "scheme":  "schnorr",
+                        "operation":  "PKRecon",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  5049169.5,
+                        "sample_sd_ns":  197728.70027975607,
+                        "mean_ms":  5.0491695,
+                        "sample_sd_ms":  0.19772870027975606,
+                        "table_ms_3dp":  "5.049 +/- 0.198"
+                    },
+                    {
+                        "scheme":  "bls",
+                        "operation":  "Setup",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  10140827.5,
+                        "sample_sd_ns":  1054793.3917550873,
+                        "mean_ms":  10.1408275,
+                        "sample_sd_ms":  1.0547933917550874,
+                        "table_ms_3dp":  "10.141 +/- 1.055"
+                    },
+                    {
+                        "scheme":  "bls",
+                        "operation":  "iCertGen",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  40842849.5,
+                        "sample_sd_ns":  3143010.169571505,
+                        "mean_ms":  40.8428495,
+                        "sample_sd_ms":  3.143010169571505,
+                        "table_ms_3dp":  "40.843 +/- 3.143"
+                    },
+                    {
+                        "scheme":  "bls",
+                        "operation":  "SKGen",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  57041.5,
+                        "sample_sd_ns":  5037.849480376986,
+                        "mean_ms":  0.0570415,
+                        "sample_sd_ms":  0.005037849480376986,
+                        "table_ms_3dp":  "0.057 +/- 0.005"
+                    },
+                    {
+                        "scheme":  "bls",
+                        "operation":  "PKRecon",
+                        "warmup_n":  20,
+                        "formal_n":  200,
+                        "mean_ns":  46684969.0,
+                        "sample_sd_ns":  3187813.237664677,
+                        "mean_ms":  46.684969,
+                        "sample_sd_ms":  3.187813237664677,
+                        "table_ms_3dp":  "46.685 +/- 3.188"
+                    }
+                ],
+    "sizes_bytes":  {
+                        "schnorr":  {
+                                        "certificate":  44,
+                                        "public_key":  33,
+                                        "secret_key":  32,
+                                        "reconstruction_component":  33,
+                                        "identity":  5,
+                                        "framing":  6
+                                    },
+                        "bls":  {
+                                    "certificate":  59,
+                                    "public_key":  48,
+                                    "secret_key":  32,
+                                    "reconstruction_component":  48,
+                                    "identity":  5,
+                                    "framing":  6
+                                }
+                    },
+    "section8_rounding_recommendation":  "Use mean +/- sample SD in milliseconds to three decimal places consistently (200 formal observations per operation); retain full precision in CSV; integer byte sizes. Explain 20 excluded warm-up trials, no trimming, and timing includes all required validation.",
+    "scope_limit":  "PDF files checked for presence/signature only; visual chart/layout inspection is separate. Correctness evidence derives from the frozen tested implementation and suite, not from timing CSV alone.",
+    "correctness_and_pipeline_tests":  {
+                                           "passed":  68,
+                                           "failed":  0,
+                                           "command":  "python -m pytest -q -p no:cacheprovider tests/test_imports.py tests/test_skeleton.py tests/test_correctness_schnorr.py tests/test_correctness_bls.py tests/test_prime_order_alignment.py tests/test_bench_pipeline.py"
+                                       },
+    "rebuild_verification":  "All three CSV summaries/figure inputs and both PDF figures regenerate byte-identically from the saved raw CSV files.",
+    "visual_verification":  "Both rendered figures inspected; original two-instance style, labels and order retained; no clipping or overlap."
+}

@@ -1,0 +1,154 @@
+{
+  "run_id": "r3_20261019_01",
+  "recorded_at": "2026-10-19T11:20:25.532363+08:00",
+  "timezone": "Asia/Taipei",
+  "working_directory": "repository root",
+  "tested_source_commit": "f125223e7feb66263c6c95d3100a2af7dbd84f17",
+  "source_sha256": {
+    "bench/aggregate.py": "3ae5c50b5ac4ede42381fda127018d95a96f49024eca9f2c983f02497d0cbb85",
+    "bench/collect_hardware.ps1": "de2d1b6b2fe743dd26a17b50c751f66530d500a64a401734ea42df489f13a54f",
+    "bench/merge_summary.py": "abdf7eaa347818a9d1c08ebd5ab5c757f9a73335b8a9d02a3cafbcdd4df58268",
+    "bench/plot_figs.py": "eb87bd8f0b87385b2a19943ea61d77e5587a00b55ef6da36ab31fd9d2ba79836",
+    "bench/record_environment.py": "44fbc90ea0184dba30bc8069c411834d9af828ad3bd49a606db4d00b79d0c6ea",
+    "bench/run_bench.py": "86c64a1a5c8b4fdb05d11e5c7e918903c68b843dbfb53205f2b78499619f80f3",
+    "pyproject.toml": "89901b9af2627ecca79a24d53ee271849e11ae3e780aa9aebc77eb1d43e08865",
+    "requirements-round3.txt": "856b9a9a2e06c78c26585e20d2d91006247a0ba44768ebc9d56a09eecf71eeeb",
+    "src/gic/__init__.py": "6456ad72d580614aa5e1a5e7c91189d9823576406eb0891b1d35e0b9144275c2",
+    "src/gic/codec.py": "9bfb76bcc97d2dce1ec341d5d7b23bc41936966b05cc3ad740a5b4b2cce1d9d5",
+    "src/gic/core.py": "77c732e08590c74ae3eefb237d5d1435aac357cb8ade69fd7a830883dcb79994",
+    "src/gic/gic.py": "6db8c55af335596eb0e8bb5542f2094d198aaf7199b26c2d7621fef656fc245a",
+    "src/gic/interfaces.py": "1801f751ff99364418f123f799c322bceab882b4ae8035101b64f37d438c534b",
+    "src/gic/ro.py": "da18d20726065c77fb419d66d88d8a509b7d1d38097638fe431f0e76080e85a4",
+    "src/instantiations/bls/__init__.py": "3e829c1a7285677243f9940c1f082d7a30043d555c2dc10b6b29868b324bcf4f",
+    "src/instantiations/bls/inst.py": "ff40d6a25000695903922aa7ec19befc715d267a8b27e92f2db6be1b0982f427",
+    "src/instantiations/gq/__init__.py": "7d3d8f5363e26869b271c4ffde4fa188363573d4c564b54cc6aa3f2ad30bec8e",
+    "src/instantiations/gq/gq.py": "4c4e9c79d722956ea5989c35f6866c15afb2080a4f5a5c1c751a7b0140bc2e4f",
+    "src/instantiations/gq/inst.py": "1f060a4411aeb4635d6366dcbff098d3b6ec7414584b21fbcdfa4371f8ee979d",
+    "src/instantiations/schnorr/__init__.py": "4fb6498e35491b1ed61fad22111f7b496342736c00574d67c171ee736f055342",
+    "src/instantiations/schnorr/inst.py": "13aecb06a6934ee6a1a7ae2a88bb017238117d4838673a63057c6c6db5e01dd9",
+    "tests/conftest.py": "fab8466a21991e860e9d4687d20a55ae382315a0a06ab59d07114bceb71d1ff6",
+    "tests/test_bench_pipeline.py": "328ba16625f5cca66a31af56ad6c33e95a0eef7a418d5cbbfee90fa1b20e929d",
+    "tests/test_correctness_bls.py": "091bb26c4acbdaa82c56345b5ec6be4aab9d3f862492cec469b26d4a001d5a20",
+    "tests/test_correctness_gq.py": "b406cfb1923c9b4a4e04db266e01a30f31924baaa157c7472e06fd611a0c0103",
+    "tests/test_correctness_schnorr.py": "75956b095df3a7cff3f7a57e61ceb32672be10b71be26d7702ac5e698c8354b4",
+    "tests/test_imports.py": "770ef5ac9ec1417ffafcb27be5a448bfd60907d8a77a4983ea08152e04e2305c",
+    "tests/test_prime_order_alignment.py": "fbfaeca17abc3d37bd9f0bb5f95a19c72cd4a0d22b27bcf9decfa042ad25191a",
+    "tests/test_skeleton.py": "6230bd2e9d5f556e36f6c7f9dd7708d4c044f666faa7145076cd2ecc55595b5f"
+  },
+  "imported_modules": {
+    "gic.core": "src/gic/core.py",
+    "instantiations.schnorr.inst": "src/instantiations/schnorr/inst.py",
+    "instantiations.bls.inst": "src/instantiations/bls/inst.py"
+  },
+  "python": {
+    "implementation": "CPython",
+    "version": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+    "build": [
+      "main",
+      "Oct 21 2025 18:30:03"
+    ],
+    "compiler": "MSC v.1929 64 bit (AMD64)",
+    "architecture": "64bit"
+  },
+  "direct_dependencies": {
+    "ecdsa": "0.19.1",
+    "py-ecc": "8.0.0",
+    "numpy": "2.4.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "pytest": "9.0.2"
+  },
+  "installed_distributions": {
+    "Pygments": "2.19.2",
+    "annotated-types": "0.7.0",
+    "colorama": "0.4.6",
+    "contourpy": "1.3.3",
+    "cycler": "0.12.1",
+    "cytoolz": "1.1.0",
+    "ecdsa": "0.19.1",
+    "eth-hash": "0.7.1",
+    "eth-typing": "5.2.1",
+    "eth-utils": "5.3.1",
+    "fonttools": "4.61.1",
+    "iniconfig": "2.3.0",
+    "kiwisolver": "1.4.9",
+    "matplotlib": "3.10.8",
+    "numpy": "2.4.1",
+    "packaging": "25.0",
+    "pandas": "2.3.3",
+    "pillow": "12.1.0",
+    "pip": "25.3",
+    "pluggy": "1.6.0",
+    "py-ecc": "8.0.0",
+    "pydantic": "2.12.5",
+    "pydantic_core": "2.41.5",
+    "pyparsing": "3.3.1",
+    "pytest": "9.0.2",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "setuptools": "80.9.0",
+    "six": "1.17.0",
+    "toolz": "1.1.0",
+    "typing-inspection": "0.4.2",
+    "typing_extensions": "4.15.0",
+    "tzdata": "2025.3",
+    "wheel": "0.45.1"
+  },
+  "hardware": {
+    "captured_at": "2026-10-19T11:20:17.5481106+08:00",
+    "cpu": {
+      "Name": "AMD Ryzen 7 3700X 8-Core Processor             ",
+      "NumberOfCores": 8,
+      "NumberOfLogicalProcessors": 16,
+      "MaxClockSpeed": 3600
+    },
+    "system": {
+      "TotalPhysicalMemory": 68642062336,
+      "SystemType": "x64-based PC",
+      "InstalledMemoryBytes": 68719476736
+    },
+    "os": {
+      "Caption": "Microsoft Windows 11 專業版",
+      "Version": "10.0.26300",
+      "BuildNumber": "26300",
+      "OSArchitecture": "64-bit"
+    },
+    "windows_release": {
+      "DisplayVersion": "26H2",
+      "CurrentBuildNumber": "26300",
+      "UBR": 9711
+    },
+    "timezone_id": "Taipei Standard Time"
+  },
+  "protocol": {
+    "instances_in_order": [
+      "P-256",
+      "BLS12-381 G1"
+    ],
+    "lambda": 128,
+    "warmup_complete_trials": 20,
+    "formal_complete_trials": 200,
+    "operation_order": [
+      "Setup",
+      "iCertGen",
+      "SKGen",
+      "PKRecon"
+    ],
+    "timer": "time.perf_counter_ns",
+    "randomness": "secrets.randbelow(q), using the operating-system random source",
+    "identity_utf8": "alice",
+    "identity_hex": "616c696365",
+    "identity_bytes": 5,
+    "certificate_framing": "b'R=' || canonical_point || b'|id=' || identity",
+    "framing_bytes": 6,
+    "hash": "1 + (int.from_bytes(SHA-256(certificate), 'big') mod 2**128)",
+    "group_parameters": "Constructed once before warm-up, outside timed Setup",
+    "Setup": "CA secret sampling and KeyGen in every complete trial",
+    "iCertGen": "Honest user and CA issuance, including CA input validation",
+    "SKGen": "Hash certificate and reconstruct certified secret from the user view",
+    "PKRecon": "Decode, canonical parsing, curve/subgroup validation, hash and group operations",
+    "outside_timers": "Correctness comparison, serialization-length measurements, CSV output, statistics",
+    "outlier_policy": "Retain all 200 formal trials; no trimming or run selection",
+    "statistics": "Arithmetic mean and sample standard deviation (ddof=1); no percentiles"
+  }
+}
